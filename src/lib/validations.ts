@@ -27,7 +27,7 @@ const productBaseFields = {
   description: z.string().trim().min(1, "Product description is required."),
   category: z.string().trim().min(1, "Category is required."),
   price: z.number().min(0, "Price must be 0 or greater."),
-  compareAtPrice: z.number().min(0, "Compare-at price must be 0 or greater.").optional(),
+  compareAtPrice: z.number().min(0, "Compare-at price must be 0 or greater.").nullable().optional(),
   images: z.array(productImageSchema).min(1, "At least one product image is required."),
   stockCount: z.number().int("Stock count must be an integer.").min(0, "Stock count must be 0 or greater."),
   lowStockThreshold: z
