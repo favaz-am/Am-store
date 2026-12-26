@@ -15,7 +15,7 @@ interface NavItem {
 const NAV_ITEMS: NavItem[] = [
   { href: "/admin", label: "Overview", exact: true },
   { href: "/admin/products", label: "Products" },
-  { href: "/admin/orders", label: "Orders", badge: "Day 6" },
+  { href: "/admin/orders", label: "Orders" },
 ];
 
 export function AdminShell({ children }: { children: ReactNode }) {

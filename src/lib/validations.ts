@@ -1,6 +1,7 @@
 import { z } from "zod";
 
 export const PAYMENT_METHOD_VALUES = ["RAZORPAY", "WHATSAPP"] as const;
+export const PAYMENT_STATUS_VALUES = ["PENDING", "PAID", "FAILED", "REFUNDED"] as const;
 export const ORDER_STATUS_VALUES = [
   "PENDING",
   "CONFIRMED",
@@ -77,6 +78,7 @@ export const orderCreateSchema = z.object({
 
 export const orderStatusUpdateSchema = z.object({
   status: z.enum(ORDER_STATUS_VALUES),
+  paymentStatus: z.enum(PAYMENT_STATUS_VALUES).optional(),
 });
 
 export type AdminLoginInput = z.infer<typeof adminLoginSchema>;
