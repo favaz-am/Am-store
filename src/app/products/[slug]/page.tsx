@@ -149,6 +149,12 @@ async function ProductDetailContent({
           )}
 
           <ProductPurchasePanel
+            productId={product._id}
+            slug={product.slug}
+            title={product.title}
+            sku={product.sku}
+            price={product.price}
+            imageUrl={product.images[0]?.url ?? ""}
             stockCount={product.stockCount}
             stockStatus={product.stockStatus}
           />

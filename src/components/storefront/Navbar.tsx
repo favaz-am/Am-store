@@ -1,6 +1,11 @@
+"use client";
+
 import Link from "next/link";
+import { useCart } from "@/context/CartContext";
 
 export function Navbar() {
+  const { itemCount, openCart } = useCart();
+
   return (
     <header className="sticky top-0 z-40 border-b border-zinc-200 bg-white/95 backdrop-blur">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
@@ -29,8 +34,8 @@ export function Navbar() {
 
           <button
             type="button"
-            aria-label="Shopping cart (0 items)"
-            title="Shopping cart will be enabled on Day 5"
+            onClick={openCart}
+            aria-label={`Shopping cart (${itemCount} items)`}
             className="relative inline-flex items-center gap-2 rounded-lg bg-zinc-900 px-3.5 py-2 text-xs font-medium text-white transition hover:bg-zinc-800 sm:text-sm"
           >
             <svg
@@ -49,7 +54,7 @@ export function Navbar() {
             </svg>
             <span className="hidden sm:inline">Cart</span>
             <span className="inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1.5 text-[11px] font-semibold text-zinc-900">
-              0
+              {itemCount}
             </span>
           </button>
         </nav>

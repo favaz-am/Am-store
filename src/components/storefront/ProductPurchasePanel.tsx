@@ -1,17 +1,31 @@
 "use client";
 
 import { useState } from "react";
+import { useCart } from "@/context/CartContext";
 import type { StockStatus } from "./types";
 
 interface ProductPurchasePanelProps {
+  productId: string;
+  slug: string;
+  title: string;
+  sku: string;
+  price: number;
+  imageUrl: string;
   stockCount: number;
   stockStatus: StockStatus;
 }
 
 export function ProductPurchasePanel({
+  productId,
+  slug,
+  title,
+  sku,
+  price,
+  imageUrl,
   stockCount,
   stockStatus,
 }: ProductPurchasePanelProps) {
+  const { addItem, openCart } = useCart();
   const isOutOfStock = stockStatus === "OUT_OF_STOCK" || stockCount <= 0;
   const maxQuantity = Math.max(1, stockCount);
   const [quantity, setQuantity] = useState(1);
@@ -20,6 +34,23 @@ export function ProductPurchasePanel({
     if (isOutOfStock) return;
     const clamped = Math.min(maxQuantity, Math.max(1, Math.floor(next)));
     setQuantity(clamped);
+  }
+
+  function handleAddToCart() {
+    if (isOutOfStock) return;
+    addItem(
+      {
+        productId,
+        slug,
+        title,
+        sku,
+        price,
+        imageUrl,
+        maxStock: stockCount,
+      },
+      quantity
+    );
+    openCart();
   }
 
   return (
@@ -71,19 +102,15 @@ export function ProductPurchasePanel({
 
       <button
         type="button"
-        disabled
-        title={
-          isOutOfStock
-            ? "This product is currently out of stock"
-            : "Cart functionality will be wired up on Day 5"
-        }
+        disabled={isOutOfStock}
+        onClick={handleAddToCart}
         className={`w-full rounded-xl px-6 py-3.5 text-sm font-semibold transition ${
           isOutOfStock
             ? "cursor-not-allowed bg-zinc-200 text-zinc-500"
-            : "cursor-not-allowed bg-zinc-900/80 text-white"
+            : "bg-zinc-900 text-white hover:bg-zinc-800"
         }`}
       >
-        {isOutOfStock ? "Out of Stock" : "Add to Cart (Coming Day 5)"}
+        {isOutOfStock ? "Out of Stock" : "Add to Cart"}
       </button>
     </div>
   );
